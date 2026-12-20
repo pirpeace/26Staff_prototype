@@ -134,9 +134,7 @@ function overview() {
   stores.forEach((s) => {
     posData[s] = [];
     Object.keys(SCH[s]).forEach((p) =>
-      posData[s].push({
-        l: p,
-        v: Math.round(Math.min(1, eff(s, p).length / SCH[s][p].need) * 100),
+      posData[s].push({ l: p, a: Math.min(eff(s, p).length, SCH[s][p].need), need: SCH[s][p].need, v: Math.round(Math.min(1, eff(s, p).length / SCH[s][p].need) * 100),
         c: eff(s, p).length < SCH[s][p].need ? "var(--or)" : ST[s].c === "#FA4E00" ? "#49251E" : "#49251E",
       }),
     );
@@ -206,8 +204,8 @@ function overview() {
       : "") +
     `<div class="grid4 mb">${K.map((v, i) => `<div class="card kpi col g8"><div class="row jb ac"><span class="muted b">${KL[i][0]}</span><span class="ink">${ic(KL[i][2], 20)}</span></div><div class="v">${v}%</div>${bar(i === 2 ? v * 5 : v, i === 2 ? "var(--br)" : "")}<span class="s12 muted">${KL[i][1]}${S.period !== "today" ? " · เฉลี่ย" + (S.period === "week" ? "สัปดาห์" : "เดือน") : ""}</span></div>`).join("")}</div>` +
     (st === "all" ? compareCard() : "") +
-    `<div class="card mb"><div class="row jb ac mb12"><h3>ความครบตำแหน่ง</h3><div class="legend"><span><i style="background:var(--or)"></i>ขาดคน</span><span><i style="background:var(--br)"></i>ครบ</span></div></div><div class="col g16">${stores.map((s, k) => `<div style="min-width:0${k ? ";border-top:1px solid var(--ln);padding-top:16px" : ""}">${stores.length > 1 ? `<div class="mb8">${tag(s)}</div>` : ""}${bars(posData[s], { h: stores.length > 1 ? 170 : 200 })}</div>`).join("")}</div></div>
- <div class="grid3 mb"><div class="card"><h3 class="mb12">สถานะพนักงานวันนี้</h3>${donut(
+    `<div class="grid2 mb"><div class="card"><div class="row jb ac mb12"><h3>ความครบตำแหน่ง</h3><span class="s12 muted">วันนี้ · ส่วนที่ต้องจัดคนเพิ่ม</span></div>${hbars(stores, posData)}</div>
+ <div class="card col"><h3 class="mb12">สถานะพนักงานวันนี้</h3><div class="f1 row ac jc" style="zoom:1.25">${donut(
    [
      { l: "มาแล้ว (ตรงเวลา)", v: cnt("ok"), c: "#24572E" },
      { l: "มาสาย", v: cnt("late"), c: "#FA4E00" },
@@ -216,7 +214,8 @@ function overview() {
    ],
    sched.length,
    "คนตามตาราง",
- )}</div>
+ )}</div></div></div>
+ <div class="grid2 mb">
  <div class="card"><div class="row jb ac mb12"><h3>กำลังคน & ตรงเวลา</h3><div class="legend"><span><i style="background:var(--or)"></i>กำลังคน</span><span><i style="background:var(--br)"></i>ตรงเวลา</span></div></div>${line(
    [
      { c: "#FA4E00", d: man },
