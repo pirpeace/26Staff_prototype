@@ -1,7 +1,6 @@
 /* ============ EXEC PAY SUMMARY ============ */
 function execPay() {
-  const t = (s) =>
-    payRows("pt", s).reduce((a, r) => a + r.net, 0) + payRows("reg", s).reduce((a, r) => a + r.net, 0) / 4.3;
+  const t = (s) => payRows("pt", s).reduce((a, r) => a + r.net, 0) + payRows("reg", s).reduce((a, r) => a + r.net, 0) / 4.3;
   const all = t("shabu") + t("bbq");
   const H = [
     ["8–14 พ.ย.", Math.round(all * 0.94)],
@@ -15,11 +14,7 @@ function execPay() {
     mn = Math.min(...H.map((h) => h[1])) * 0.95;
   const pend = RAISES.filter((r) => r.st === "exec");
   return (
-    hdr(
-      "ผู้บริหาร · ยอดสรุปค่าแรงทั้ง 2 ร้าน",
-      "ค่าแรง · ยอดสรุป",
-      `<button class="btn bo" onclick="M({t:'report'})">${ic("download", 17)} ดาวน์โหลดรายงาน</button>`,
-    ) +
+    hdr("ผู้บริหาร · ยอดสรุปค่าแรงทั้ง 2 ร้าน", "ค่าแรง · ยอดสรุป", `<button class="btn bo" onclick="M({t:'report'})">${ic("download", 17)} ดาวน์โหลดรายงาน</button>`) +
     `<div class="alert a-sky mb" style="font-weight:500">${ic("info", 20)} ผู้บริหารดูยอดสรุปและอนุมัติการขึ้นค่าแรงเท่านั้น · การแก้ไขยอดจ่ายทำโดยผู้จัดการ</div>
  <div class="grid4 mb"><div class="card kpi dark col g6"><span class="b">ค่าแรงรวมสัปดาห์นี้</span><div class="v">${fm(all)}</div><span class="s12 muted">พาร์ทไทม์ + ประจำ (เฉลี่ยต่อสัปดาห์)</span></div><div class="card kpi col g6"><span class="muted b">${ST.shabu.name}</span><div class="v">${fm(t("shabu"))}</div>${bar((t("shabu") / all) * 100)}</div><div class="card kpi col g6"><span class="muted b">${ST.bbq.name}</span><div class="v">${fm(t("bbq"))}</div>${bar((t("bbq") / all) * 100, "var(--br)")}</div><div class="card kpi col g6"><span class="muted b">รออนุมัติขึ้นค่าแรง</span><div class="v ink">${pend.length} คน</div><span class="s12 muted">ส่งมาจากผู้จัดการ</span></div></div>
  <div class="row g20 mb" style="align-items:flex-start"><div class="card col g12 f1"><h3>อนุมัติขึ้นค่าแรง</h3>${
@@ -38,7 +33,7 @@ function execPay() {
    )
    .join("")}</div>
  <div class="card" style="width:460px;flex:none"><h3 class="mb12">ค่าแรงรวม 6 รอบล่าสุด</h3><div class="bars" style="height:200px">${H.map((h, i) => `<div class="bc"><span class="s11 b">${(h[1] / 1000).toFixed(1)}k</span><i style="height:${Math.max(8, ((h[1] - mn) / (mx - mn)) * 130 + 10)}px;background:${i === 5 ? "var(--or)" : "var(--br)"}"></i><span class="s11 muted" style="text-align:center;line-height:1.2">${h[0]}</span></div>`).join("")}</div></div></div>
- <div class="card tbl"><div style="padding:18px 20px"><h3>สรุปรายร้าน (อ่านอย่างเดียว)</h3></div><table><tr><th>ร้าน</th><th>ประเภท</th><th>จำนวนคน</th><th>เวลาทำงานรวม</th><th>ยอดหัก</th><th>ยอดสุทธิ</th><th>สถานะรอบ</th></tr>${STORES.flatMap(
+ <div class="card tbl"><div style="padding:18px 20px"><h3>สรุปรายร้าน</h3></div><table><tr><th>ร้าน</th><th>ประเภท</th><th>จำนวนคน</th><th>เวลาทำงานรวม</th><th>ยอดหัก</th><th>ยอดสุทธิ</th><th>สถานะรอบ</th></tr>${STORES.flatMap(
    (s) =>
      ["pt", "reg"].map((ty) => {
        const r = payRows(ty, s);

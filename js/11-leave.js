@@ -35,7 +35,7 @@ function leaveMgr() {
 function ackLeave(id) {
   LEAVES.find((x) => x.id === id).st = "ack";
   render();
-  toast("รับทราบการลาแล้ว · แจ้งพนักงานแล้ว");
+  toast("รับทราบการลาแล้ว · แจ้งพนักงานแล้ว", { undo: `LEAVES.find(x=>x.id===${id}).st='new';render()` });
 }
 function leaveTabSet(v) {
   set({ leaveTab: v });

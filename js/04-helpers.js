@@ -1,15 +1,10 @@
 /* ============ HELPERS ============ */
-const esc = (s) =>
-  String(s ?? "").replace(
-    /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
-  );
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fm = (n) => "฿" + Math.round(n).toLocaleString("en-US");
 const tag = (s) => `<span class="tag ${s}">${ST[s].name}</span>`;
 const bd = (c, t) => `<span class="badge b-${c}">${t}</span>`;
 const av = (n, c = "") => `<span class="av ${c}">${esc(n)[0]}</span>`;
-const bar = (p, c) =>
-  `<div class="bar"><i style="width:${Math.max(2, Math.min(100, p))}%;${c ? "background:" + c : ""}"></i></div>`;
+const bar = (p, c) => `<div class="bar"><i style="width:${Math.max(2, Math.min(100, p))}%;${c ? "background:" + c : ""}"></i></div>`;
 const seg = (opts, cur, fn) =>
   `<div class="seg">${opts.map(([v, l, n]) => `<button class="${v === cur ? "on" : ""}" onclick="${fn}('${v}')">${l}${n != null ? `<span class="n">${n}</span>` : ""}</button>`).join("")}</div>`;
 const storeSeg = (cur, fn, all = true) =>
@@ -21,8 +16,7 @@ const storeSeg = (cur, fn, all = true) =>
     cur,
     fn,
   );
-const hdr = (sub, title, right = "") =>
-  `<div class="hdr"><div><small>${sub}</small><h1>${title}</h1></div><div class="row ac g10 wrap">${right}</div></div>`;
+const hdr = (sub, title, right = "") => `<div class="hdr"><div><small>${sub}</small><h1>${title}</h1></div><div class="row ac g10 wrap">${right}</div></div>`;
 const now = () => {
   const d = new Date();
   return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
@@ -46,12 +40,31 @@ function CM() {
   S.modal = null;
   renderModal();
 }
-function toast(t) {
+function toast(t, o = {}) {
   const el = document.getElementById("toast");
-  el.innerHTML = ic("check", 18) + t;
+  const ty =
+    o.ty ||
+    (/ยังขาด/.test(t)
+      ? "pend"
+      : /^(กรุณา|กรอก|เลือกคนละ|เวลาเตือนซ้ำ)/.test(t)
+        ? "err"
+        : /ต่ำกว่าเกณฑ์|ลา\/ขาดวันนี้|ไม่ได้ ·/.test(t)
+          ? "warn"
+          : /^(ตัวอย่าง|ย้อน|เปลี่ยนเป็น)|อยู่แล้ว|ไปแล้ว/.test(t)
+            ? "info"
+            : "ok");
+  const I = { ok: "check", err: "alert", warn: "alert", info: "info", pend: "clock", over: "users" },
+    H = { over: "ยังเพิ่มคนต่อได้ · กด − / + ปรับจำนวนที่ต้องการได้", err: "แก้ไขแล้วลองอีกครั้ง", warn: "บันทึกแล้ว แต่ควรตรวจสอบ", pend: "ยังจัดคนไม่ครบ · หาคนเพิ่มต่อได้เลย" };
+  const dur = o.undo ? 5500 : ty === "err" ? 4500 : 3400;
+  el.className = "t-" + ty;
+  el.innerHTML = `<span class="ti">${ic(I[ty], 16)}</span><div class="tx">${t}${H[ty] ? `<small>${H[ty]}</small>` : ""}</div>${o.undo ? `<button class="tu" onclick="toastHide();${o.undo}">${ic("undo", 14)} เลิกทำ</button>` : ""}<button class="tc" title="ปิด" onclick="toastHide()">${ic("x", 14)}</button><i class="tb" style="animation-duration:${dur}ms"></i>`;
+  el.style.display = "none";
+  void el.offsetWidth;
   el.style.display = "flex";
-  clearTimeout(toast.t);
-  toast.t = setTimeout(() => (el.style.display = "none"), 2600);
+  el.querySelector(".tb").addEventListener("animationend", toastHide);
+}
+function toastHide() {
+  document.getElementById("toast").style.display = "none";
 }
 const val = (id) => {
   const el = document.getElementById(id);

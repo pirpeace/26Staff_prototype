@@ -43,10 +43,7 @@ function evalPage() {
       ["แต้มเข้างาน ≥ 90", "คำนวณจากการลงเวลาอัตโนมัติ"],
       ["อายุงาน ≥ 6 เดือน", "และไม่มีใบเตือนในรอบนี้"],
     ]
-      .map(
-        ([t, d], i) =>
-          `<div class="crit"><span class="num">${i + 1}</span><div><b class="s13">${t}</b><div class="s12 muted">${d}</div></div></div>`,
-      )
+      .map(([t, d], i) => `<div class="crit"><span class="num">${i + 1}</span><div><b class="s13">${t}</b><div class="s12 muted">${d}</div></div></div>`)
       .join("")}</div>
  <div class="row g20" style="align-items:flex-start"><div class="card col g10" style="width:380px;flex:none;padding:18px"><div class="search">${ic("search", 17)}<input id="evq" class="inp" placeholder="ค้นหาชื่อพนักงาน" value="${esc(S.evQ)}" oninput="S.evQ=this.value;render()"></div>
  ${seg(
@@ -166,9 +163,7 @@ function evalHist() {
   const id = S.evSel,
     e = E(id),
     ev = EV[id];
-  const pts = [...ev.hist]
-    .reverse()
-    .concat(ev.st === "done" ? [{ m: "ธ.ค. 2569", avg: evalScore(id, e.s).toFixed(1) }] : []);
+  const pts = [...ev.hist].reverse().concat(ev.st === "done" ? [{ m: "ธ.ค. 2569", avg: evalScore(id, e.s).toFixed(1) }] : []);
   return (
     hdr(
       "ประเมินพนักงาน / ประวัติการประเมิน",

@@ -6,21 +6,29 @@ function home() {
   const mine = LEAVES.filter((l) => l.emp === ME);
   return (
     hdr(DATE, "สวัสดี ธนพล 👋") +
-    `<div class="row g20 mb" style="align-items:stretch"><div class="prof f1" style="padding:26px;flex-direction:column;align-items:flex-start;gap:10px"><div class="row ac g8"><span style="opacity:.85">กะของวันนี้</span>${tag("shabu")}</div><div class="k" style="font-size:34px">กะเย็น ${myShift.time}</div><span style="opacity:.9">ตำแหน่ง: ${myShift.p} · หัวหน้ากะ: ${myShift.lead}</span>
- <div class="row ac g12 mt8 wrap">${!inn ? `<button class="btn bp" style="padding:13px 22px" onclick="go('clock',{camStep:'off',camMode:'in'})">${ic("camera", 18)} บันทึกเข้างาน</button><span style="opacity:.85">ต้องถ่ายรูปยืนยันตัวตนก่อนบันทึกเวลา</span>` : S.clockOut ? `<span class="badge b-ok">เข้า ${a.in} · ออก ${S.clockOut}</span><span style="opacity:.85">จบกะวันนี้แล้ว ขอบคุณที่ตั้งใจทำงาน</span>` : `<span class="badge ${a.st === "ok" ? "b-ok" : "b-warn"}">${ic("check", 13)} เข้างานแล้ว ${a.in} · ${a.st === "ok" ? "ตรงเวลา" : "มาสาย " + a.min + " นาที"}</span><button class="btn bout" style="padding:13px 22px" onclick="go('clock',{camStep:'off',camMode:'out'})">${ic("logout", 17)} บันทึกออกงาน</button>`}</div></div>
+    `${ruleRisk(ME)
+      .map(
+        (x) =>
+          `<div class="alert mb rk-${x.lv}">${ic("alert", 20)}<div class="f1"><b>${x.lv === "fire" ? "เสี่ยงโดนเลิกจ้าง" : x.lv === "ded" ? "เสี่ยงโดนหักเงิน" : "ระวัง · ใกล้เกินกฎของร้าน"}</b><div class="s13">${x.msg}</div></div><button class="btn bo sm" onclick="M({t:'rules'})">ดูกฎของร้าน</button></div>`,
+      )
+      .join(
+        "",
+      )}<div class="row g20 mb" style="align-items:stretch"><div class="prof f1" style="padding:26px;flex-direction:column;align-items:flex-start;gap:10px"><div class="row ac g8"><span style="opacity:.85">กะของวันนี้</span>${tag("shabu")}</div><div class="k" style="font-size:34px">กะเย็น ${myShift.time}</div><span style="opacity:.9">ตำแหน่ง: ${myShift.p} · หัวหน้ากะ: ${myShift.lead}</span>
+ ${
+   !inn
+     ? `<div class="remstrip">${ic("bell", 15)}<span>เตือนอัตโนมัติก่อนเข้ากะ</span>${myRem()
+         .map((x) => `<span class="rchip ${x.sent ? "on" : ""}">${x.m} นาที · ${x.at}${x.sent ? " ✓" : ""}</span>`)
+         .join("")}</div>`
+     : ""
+ }<div class="row ac g12 mt8 wrap">${!inn ? `<button class="btn bp" style="padding:13px 22px" onclick="go('clock',{camStep:'off',camMode:'in'})">${ic("camera", 18)} บันทึกเข้างาน</button><span style="opacity:.85">ต้องถ่ายรูปยืนยันตัวตนก่อนบันทึกเวลา</span>` : S.clockOut ? `<span class="badge b-ok">เข้า ${a.in} · ออก ${S.clockOut}</span><span style="opacity:.85">จบกะวันนี้แล้ว ขอบคุณที่ตั้งใจทำงาน</span>` : `<span class="badge ${a.st === "ok" ? "b-ok" : "b-warn"}">${ic("check", 13)} เข้างานแล้ว ${a.in} · ${a.st === "ok" ? "ตรงเวลา" : "มาสาย " + a.min + " นาที"}</span><button class="btn bout" style="padding:13px 22px" onclick="go('clock',{camStep:'off',camMode:'out'})">${ic("logout", 17)} บันทึกออกงาน</button>`}</div></div>
  <div class="card col g10" style="width:360px;flex:none"><h3>สรุปเดือนนี้</h3>${[
    ["ตรงเวลา", "20 วัน", "gin"],
-   ["มาสาย", "2 ครั้ง", "ink"],
+   ["มาสาย", ATS[ME].late + " / " + RULES.late.lim + " ครั้ง", "ink"],
    ["เวลาทำงานเดือนนี้", "128 ชม. 40 นาที", ""],
    ["แต้มเข้างาน", points(ME) + " / 100", ""],
  ]
-   .map(
-     ([l, v, c]) =>
-       `<div class="row jb divi" style="padding:8px 0"><span class="muted">${l}</span><b class="${c}">${v}</b></div>`,
-   )
-   .join(
-     "",
-   )}<button class="link s13" onclick="go('clock',{camStep:'off'});S.page='clockhist';render()">ดูประวัติการลงเวลา ${ic("arrow", 14)}</button></div></div>
+   .map(([l, v, c]) => `<div class="row jb divi" style="padding:8px 0"><span class="muted">${l}</span><b class="${c}">${v}</b></div>`)
+   .join("")}<button class="link s13" onclick="go('clock',{camStep:'off'});S.page='clockhist';render()">ดูประวัติการลงเวลา ${ic("arrow", 14)}</button></div></div>
  <div class="row g20" style="align-items:flex-start"><div class="card f1"><div class="row jb ac mb12"><h3>ตารางสัปดาห์นี้</h3><button class="link s13" onclick="go('mysch')">ดูทั้งหมด ${ic("arrow", 14)}</button></div><div class="row g8">${WEEK.map((d) => `<div class="f1 center" style="border-radius:14px;padding:10px 4px;${d.today ? "background:var(--or);color:#fff" : d.sh && d.sh.startsWith("เย็น") ? "background:var(--cus)" : d.sh ? "background:var(--sky)" : "background:var(--cr)"}"><div class="s12">${d.d}</div><div class="k s16">${d.n}</div><div class="s11">${d.sh ? d.sh.split(" ")[0] : "หยุด"}</div></div>`).join("")}</div></div>
  <div class="card" style="width:360px;flex:none"><div class="row jb ac mb12"><h3>การลาของฉัน</h3><button class="link s13" onclick="go('myleave')">แจ้งลา ${ic("plus", 14)}</button></div>${mine
    .slice(-3)
@@ -99,30 +107,19 @@ const DN = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
 function shiftOn(y, m, d) {
   if (y === 2026 && m === 11) {
     const w = [...WEEK, ...NEXT].find((x) => x.n === d);
-    if (w)
-      return w.sh
-        ? { t: w.sh.startsWith("เช้า") ? "m" : "e", time: w.sh.split(" ")[1], s: w.s, help: !!w.help }
-        : null;
+    if (w) return w.sh ? { t: w.sh.startsWith("เช้า") ? "m" : "e", time: w.sh.split(" ")[1], s: w.s, help: !!w.help } : null;
   }
   const k = (d * 5 + m * 3 + y) % 7;
   if (k === 0 || k === 4) return null;
   const morning = (d + m) % 3 === 0;
   const help = (d * 7 + m) % 13 === 0;
-  return {
-    t: morning ? "m" : "e",
-    time: morning ? "10:00–16:00" : help ? "17:00–23:00" : "16:00–22:00",
-    s: help ? "bbq" : "shabu",
-    help,
-  };
+  return { t: morning ? "m" : "e", time: morning ? "10:00–16:00" : help ? "17:00–23:00" : "16:00–22:00", s: help ? "bbq" : "shabu", help };
 }
 function leaveOn(y, m, d) {
   if (y !== 2026 || m !== 11) return null;
   return LEAVES.find(
     (l) =>
-      l.emp === ME &&
-      l.st !== "rejected" &&
-      new RegExp("(^|\\s)" + d + "(\\s|\\s–)").test(l.date.replace("ธ.ค.", "").trim() + " ") &&
-      l.date.includes("ธ.ค."),
+      l.emp === ME && l.st !== "rejected" && new RegExp("(^|\\s)" + d + "(\\s|\\s–)").test(l.date.replace("ธ.ค.", "").trim() + " ") && l.date.includes("ธ.ค."),
   );
 }
 function myschCal() {
@@ -166,8 +163,7 @@ function myschCal() {
       ["วันหยุด / ลา", nOff + " / " + nL + " วัน", "รวมวันลาที่ยื่นไว้"],
     ]
       .map(
-        ([l, v, sub]) =>
-          `<div class="card kpi col g6"><span class="muted b">${l}</span><div class="v">${v}</div><span class="s12 muted">${sub}</span></div>`,
+        ([l, v, sub]) => `<div class="card kpi col g6"><span class="muted b">${l}</span><div class="v">${v}</div><span class="s12 muted">${sub}</span></div>`,
       )
       .join("")}</div>
  <div class="card" style="padding:16px"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">${DN.map((x, i) => `<div class="center b s13 ${i === 0 || i === 6 ? "ink" : "muted"}" style="padding:4px 0">${x}</div>`).join("")}
@@ -230,15 +226,7 @@ function submitLeave() {
   const dt = new Date(d);
   const dn = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."][dt.getDay()];
   const time = S.myLeaveTime === "full" ? "ทั้งกะ" : val("lf") + "–" + val("lto");
-  LEAVES.push({
-    id: LEAVES.length + 1,
-    emp: ME,
-    date: `${dn} ${dt.getDate()} ธ.ค. 2569`,
-    time,
-    reason: r,
-    sub: val("ls") ? +val("ls") : null,
-    st: "new",
-  });
+  LEAVES.push({ id: LEAVES.length + 1, emp: ME, date: `${dn} ${dt.getDate()} ธ.ค. 2569`, time, reason: r, sub: val("ls") ? +val("ls") : null, st: "new" });
   render();
   M({ t: "ok", title: "แจ้งลาแล้ว", desc: "บันทึกการลาเรียบร้อย ไม่ต้องรออนุมัติ · ผู้จัดการได้รับแจ้งเตือนแล้ว" });
 }
@@ -328,10 +316,7 @@ function clock() {
     ["รูปถ่าย", S.photo ? "ถ่ายจากกล้องจริง · ใช้ยืนยันตัวตน" : "ภาพจำลอง · ใช้ยืนยันตัวตน"],
     ["ตำแหน่งที่บันทึก", "ในร้าน (Wi-Fi ร้าน)"],
   ]
-    .map(
-      ([k, v]) =>
-        `<div class="row jb divi" style="padding:7px 0"><span class="muted">${k}</span><b>${v}</b></div>`,
-    )
+    .map(([k, v]) => `<div class="row jb divi" style="padding:7px 0"><span class="muted">${k}</span><b>${v}</b></div>`)
     .join("")}
   <div class="row g8"><button class="btn bo f1" onclick="go('clockhist')">ดูประวัติ</button><button class="btn bp f1" onclick="go('home')">กลับหน้าหลัก</button></div></div>`;
   } else
@@ -381,10 +366,7 @@ function clockhist() {
    ["ขาดงาน", "0 ครั้ง", ""],
    ["เวลาทำงานเดือนนี้", "128 ชม. 40 นาที", ""],
  ]
-   .map(
-     ([l, v, c]) =>
-       `<div class="card kpi"><span class="muted b">${l}</span><div class="v ${c}">${v}</div></div>`,
-   )
+   .map(([l, v, c]) => `<div class="card kpi"><span class="muted b">${l}</span><div class="v ${c}">${v}</div></div>`)
    .join("")}</div>
  <div class="card tbl"><table><tr><th>วันที่</th><th>กะ</th><th>รูปเข้า</th><th>เวลาเข้า</th><th>รูปออก</th><th>เวลาออก</th><th>เวลาทำงาน</th><th>สถานะ</th></tr>${HIST3.map((h) => `<tr><td class="b">${h.d}</td><td>${h.sh}</td><td>${h.in ? (h.me ? photo(ME) : photo(0)) : '<span class="muted">—</span>'}</td><td class="b">${h.in || "—"}</td><td>${h.out && h.out !== "—" ? (h.me ? photo(ME) : photo(0)) : '<span class="muted">—</span>'}</td><td>${h.out || "—"}</td><td class="b">${hm(dur(h.in, h.out))}</td><td>${h.st === "ok" ? bd("ok", "ตรงเวลา") : h.st === "late" ? bd("warn", "มาสาย " + h.min + " นาที") : bd("info", "วันหยุด")}</td></tr>`).join("")}</table></div>`
   );

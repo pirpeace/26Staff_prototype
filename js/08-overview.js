@@ -26,20 +26,7 @@ function rosterRows(stores) {
           u = 2;
           go = `go('att',{store:'${s}'})`;
         }
-        R.push({
-          id,
-          n: e.n,
-          s,
-          p,
-          sh: shiftOf(x.time),
-          time: x.time,
-          in: a.in || "—",
-          st,
-          act,
-          u,
-          go,
-          min: a.min,
-        });
+        R.push({ id, n: e.n, s, p, sh: shiftOf(x.time), time: x.time, in: a.in || "—", st, act, u, go, min: a.min });
       });
       for (let k = eff(s, p).length + x.a.filter(isLeave).length; k < x.need; k++)
         R.push({
@@ -134,7 +121,11 @@ function overview() {
   stores.forEach((s) => {
     posData[s] = [];
     Object.keys(SCH[s]).forEach((p) =>
-      posData[s].push({ l: p, a: Math.min(eff(s, p).length, SCH[s][p].need), need: SCH[s][p].need, v: Math.round(Math.min(1, eff(s, p).length / SCH[s][p].need) * 100),
+      posData[s].push({
+        l: p,
+        a: Math.min(eff(s, p).length, SCH[s][p].need),
+        need: SCH[s][p].need,
+        v: Math.round(Math.min(1, eff(s, p).length / SCH[s][p].need) * 100),
         c: eff(s, p).length < SCH[s][p].need ? "var(--or)" : ST[s].c === "#FA4E00" ? "#49251E" : "#49251E",
       }),
     );
@@ -166,12 +157,7 @@ function overview() {
         : a.s.localeCompare(b.s) || a.p.localeCompare(b.p, "th"),
   );
   const actN = rows.filter((r) => r.act).length;
-  const PG = pg(
-    "ov",
-    list,
-    10,
-    [st, S.q, S.fPos, S.fShift, S.fStatus, S.onlyAct, S.sort, S.period].join("|"),
-  );
+  const PG = pg("ov", list, 10, [st, S.q, S.fPos, S.fShift, S.fStatus, S.onlyAct, S.sort, S.period].join("|"));
   const shortcut = (r) =>
     role === "mgr"
       ? r.act
@@ -195,12 +181,10 @@ function overview() {
           "ovPeriod",
         ) +
         `<button class="btn bo" onclick="M({t:'date'})">${ic("cal", 17)} ${DATE}</button><button class="btn bo" onclick="syncTime()">${ic("sync", 17)} ซิงก์เวลา</button>` +
-        (role === "exec"
-          ? `<button class="btn bp" onclick="M({t:'report'})">${ic("download", 17)} รายงาน</button>`
-          : ""),
+        (role === "exec" ? `<button class="btn bp" onclick="M({t:'report'})">${ic("download", 17)} รายงาน</button>` : ""),
     ) +
     (role === "mgr" && MSGS.some((m) => m.st === "unread")
-      ? `<div class="alert mb" style="background:var(--br);color:var(--cr)">${ic("bell", 20)}<span class="f1">ข้อความใหม่จากผู้บริหาร ${MSGS.filter((m) => m.st === "unread").length} ข้อความ · ${esc(MSGS.find((m) => m.st === "unread").text)}</span><button class="btn bp sm" onclick="M({t:'inbox'})">เปิดดู</button></div>`
+      ? `<div class="alert mb" style="background:var(--br);color:var(--cr)">${ic("bell", 20)}<span class="f1">ข้อความใหม่จากผู้บริหาร ${MSGS.filter((m) => m.st === "unread").length} ข้อความ · ${esc(MSGS.find((m) => m.st === "unread").text)}</span><button class="btn bp sm" onclick="S.mnTab='msg';M({t:'mnoti'})">เปิดดู</button></div>`
       : "") +
     `<div class="grid4 mb">${K.map((v, i) => `<div class="card kpi col g8"><div class="row jb ac"><span class="muted b">${KL[i][0]}</span><span class="ink">${ic(KL[i][2], 20)}</span></div><div class="v">${v}%</div>${bar(i === 2 ? v * 5 : v, i === 2 ? "var(--br)" : "")}<span class="s12 muted">${KL[i][1]}${S.period !== "today" ? " · เฉลี่ย" + (S.period === "week" ? "สัปดาห์" : "เดือน") : ""}</span></div>`).join("")}</div>` +
     (st === "all" ? compareCard() : "") +
@@ -215,8 +199,7 @@ function overview() {
    sched.length,
    "คนตามตาราง",
  )}</div></div></div>
- <div class="grid2 mb">
- <div class="card"><div class="row jb ac mb12"><h3>กำลังคน & ตรงเวลา</h3><div class="legend"><span><i style="background:var(--or)"></i>กำลังคน</span><span><i style="background:var(--br)"></i>ตรงเวลา</span></div></div>${line(
+ <div class="grid2 mb"><div class="card"><div class="row jb ac mb12"><h3>กำลังคน & ตรงเวลา</h3><div class="legend"><span><i style="background:var(--or)"></i>กำลังคน</span><span><i style="background:var(--br)"></i>ตรงเวลา</span></div></div>${line(
    [
      { c: "#FA4E00", d: man },
      { c: "#49251E", d: on },
@@ -249,9 +232,7 @@ function overview() {
  ]
    .map(([v, l]) => `<option value="${v}" ${S.fShift === v ? "selected" : ""}>${l}</option>`)
    .join("")}</select>
- <select class="inp" style="width:160px" onchange="ovSet('fStatus',this.value)"><option value="all">ทุกสถานะ</option>${Object.entries(
-   STL,
- )
+ <select class="inp" style="width:160px" onchange="ovSet('fStatus',this.value)"><option value="all">ทุกสถานะ</option>${Object.entries(STL)
    .map(([k, v]) => `<option value="${k}" ${S.fStatus === k ? "selected" : ""}>${v[1]}</option>`)
    .join("")}</select>
  <label class="chk s13"><input type="checkbox" ${S.onlyAct ? "checked" : ""} onchange="ovSet('onlyAct',this.checked)"> เฉพาะรายการที่ต้องดำเนินการ</label></div></div>
@@ -265,28 +246,16 @@ function compareCard() {
     const rows = rosterRows([s]);
     const sc = rows.filter((r) => r.st !== "vacant");
     const pres = sc.filter((r) => ["ok", "late"].includes(r.st)).length;
-    return {
-      cov: coverage([s]),
-      staff: sc.length,
-      pres,
-      short: shortCount(s),
-      ev: openEvents(s),
-      late: sc.filter((r) => r.st === "late").length,
-    };
+    return { cov: coverage([s]), staff: sc.length, pres, short: shortCount(s), ev: openEvents(s), late: sc.filter((r) => r.st === "late").length };
   };
   const A = c("shabu"),
     B = c("bbq");
-  const r = (l, a, b, u = "") =>
-    `<tr><td class="muted">${l}</td><td class="b">${a}${u}</td><td class="b">${b}${u}</td></tr>`;
+  const r = (l, a, b, u = "") => `<tr><td class="muted">${l}</td><td class="b">${a}${u}</td><td class="b">${b}${u}</td></tr>`;
   return `<div class="card mb"><div class="row jb ac mb12"><h3>เปรียบเทียบ 2 ร้าน · วันนี้</h3><div class="row g8"><button class="btn bo sm" onclick="ovSet('store','shabu')">ดูร้านชาบู ${ic("arrow", 14)}</button><button class="btn bo sm" onclick="ovSet('store','bbq')">ดูร้านปิ้งย่าง ${ic("arrow", 14)}</button></div></div>
  <table><tr><th style="width:40%">ตัวชี้วัด</th><th>${tag("shabu")}</th><th>${tag("bbq")}</th></tr>${r("ความครบตำแหน่ง", A.cov, B.cov, "%")}${r("พนักงานตามตาราง", A.staff, B.staff, " คน")}${r("มาทำงานแล้ว", A.pres, B.pres, " คน")}${r("มาสาย", A.late, B.late, " คน")}${r("ตำแหน่งที่ยังขาดคน", A.short, B.short, " ตำแหน่ง")}${r("ลา/ขาดที่ยังไม่มีคนแทน", A.ev, B.ev, " คน")}${r("ค่าแรงพาร์ทไทม์สัปดาห์นี้ (ประมาณ)", fm(ptTotal("shabu")), fm(ptTotal("bbq")))}</table></div>`;
 }
 function syncTime() {
   S.lastSync = nowS();
   render();
-  M({
-    t: "ok",
-    title: "ซิงก์เวลาเซิร์ฟเวอร์แล้ว",
-    desc: "เวลาบันทึกเข้า-ออกงานทุกเครื่องตรงกับเซิร์ฟเวอร์ (" + S.lastSync + ")",
-  });
+  M({ t: "ok", title: "ซิงก์เวลาเซิร์ฟเวอร์แล้ว", desc: "เวลาบันทึกเข้า-ออกงานทุกเครื่องตรงกับเซิร์ฟเวอร์ (" + S.lastSync + ")" });
 }

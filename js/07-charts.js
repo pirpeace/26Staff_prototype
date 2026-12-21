@@ -1,5 +1,28 @@
-function hbars(stores,posData){const idx=posData[stores[0]].map((x,i)=>i);const isS=i=>stores.some(s=>posData[s][i].v<100);const P=idx.filter(isS),F=idx.filter(i=>!isS(i)); const sum=s=>{const sh=posData[s].filter(y=>y.v<100);const n=sh.reduce((t,y)=>t+(y.need-y.a),0);return sh.length?`<span class="pcs">ขาด ${sh.length} ตำแหน่ง · ${n} คน</span>`:`<span class="pcs ok">ครบทุกตำแหน่ง</span>`}; return `<div class="pc" style="grid-template-columns:90px repeat(${stores.length},minmax(0,1fr))"><span class="pch s12 muted">ตำแหน่งที่ขาด</span>${stores.map(s=>`<div class="pch col g4" style="align-items:flex-start">${tag(s)}${sum(s)}</div>`).join('')}${P.map(i=>`<span class="pcl b">${posData[stores[0]][i].l}</span>${stores.map(s=>{const y=posData[s][i];return y.v<100?`<span class="pcc bad">ขาด ${y.need-y.a} คน <small>· มี ${y.a}/${y.need}</small></span>`:`<span class="pcc okc">✓ ครบ ${y.need}/${y.need}</span>`}).join('')}`).join('')||`<span class="muted s13" style="grid-column:1/-1">ไม่มีตำแหน่งที่ขาด</span>`}</div>${F.length?`<div class="pcf"><span class="pcfh">✓ ครบ${stores.length>1?'ทั้ง 2 ร้าน':''} ${F.length} ตำแหน่ง</span>${F.map(i=>`<span class="pcchip">${posData[stores[0]][i].l}</span>`).join('')}</div>`:''}`;}
 /* ============ CHARTS ============ */
+function hbars(stores, posData) {
+  const idx = posData[stores[0]].map((x, i) => i);
+  const isS = (i) => stores.some((s) => posData[s][i].v < 100);
+  const P = idx.filter(isS),
+    F = idx.filter((i) => !isS(i));
+  const sum = (s) => {
+    const sh = posData[s].filter((y) => y.v < 100);
+    const n = sh.reduce((t, y) => t + (y.need - y.a), 0);
+    return sh.length ? `<span class="pcs">ขาด ${sh.length} ตำแหน่ง · ${n} คน</span>` : `<span class="pcs ok">ครบทุกตำแหน่ง</span>`;
+  };
+  return `<div class="pc" style="grid-template-columns:90px repeat(${stores.length},minmax(0,1fr))"><span class="pch s12 muted">ตำแหน่งที่ขาด</span>${stores.map((s) => `<div class="pch col g4" style="align-items:flex-start">${tag(s)}${sum(s)}</div>`).join("")}${
+    P.map(
+      (i) =>
+        `<span class="pcl b">${posData[stores[0]][i].l}</span>${stores
+          .map((s) => {
+            const y = posData[s][i];
+            return y.v < 100
+              ? `<span class="pcc bad">ขาด ${y.need - y.a} คน <small>· มี ${y.a}/${y.need}</small></span>`
+              : `<span class="pcc okc">✓ ครบ ${y.need}/${y.need}</span>`;
+          })
+          .join("")}`,
+    ).join("") || `<span class="muted s13" style="grid-column:1/-1">ไม่มีตำแหน่งที่ขาด</span>`
+  }</div>${F.length ? `<div class="pcf"><span class="pcfh">✓ ครบ${stores.length > 1 ? "ทั้ง 2 ร้าน" : ""} ${F.length} ตำแหน่ง</span>${F.map((i) => `<span class="pcchip">${posData[stores[0]][i].l}</span>`).join("")}</div>` : ""}`;
+}
 function bars(d, { h = 180, max = 100, unit = "%", sm = 0 } = {}) {
   return `<div class="bars${sm ? " sm" : ""}" style="height:${h}px">${d.map((x) => `<div class="bc"><span class="${sm ? "s11" : "s12"} b">${x.v}${unit}</span><i style="height:${Math.max(4, (x.v / max) * (h - (sm ? 40 : 48)))}px;background:${x.c || "var(--or)"}"></i><span class="s11 muted" style="text-align:center;line-height:1.2;white-space:nowrap;max-width:100%">${x.l}</span></div>`).join("")}</div>`;
 }

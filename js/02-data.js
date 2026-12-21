@@ -198,68 +198,12 @@ const LN = [
   "แก้วกล้า",
 ];
 const NEWPOS = {
-  shabu: {
-    แคชเชียร์: 2,
-    ซูชิ: 3,
-    เสิร์ฟ: 9,
-    ต้อนรับ: 3,
-    ผัก: 3,
-    ทะเล: 3,
-    สไลซ์: 3,
-    ของทอด: 3,
-    ล้างจาน: 3,
-    ซัพล้าง: 2,
-    ดูแลบาร์: 2,
-    ด้านหน้า: 2,
-    จัดของ: 2,
-  },
-  bbq: {
-    แคชเชียร์: 1,
-    ซูชิ: 2,
-    เสิร์ฟ: 8,
-    ต้อนรับ: 3,
-    ผัก: 2,
-    ทะเล: 3,
-    สไลซ์: 4,
-    ของทอด: 3,
-    ล้างจาน: 3,
-    ซัพล้าง: 2,
-    ดูแลบาร์: 2,
-    ด้านหน้า: 2,
-    จัดของ: 2,
-  },
+  shabu: { แคชเชียร์: 2, ซูชิ: 3, เสิร์ฟ: 9, ต้อนรับ: 3, ผัก: 3, ทะเล: 3, สไลซ์: 3, ของทอด: 3, ล้างจาน: 3, ซัพล้าง: 2, ดูแลบาร์: 2, ด้านหน้า: 2, จัดของ: 2 },
+  bbq: { แคชเชียร์: 1, ซูชิ: 2, เสิร์ฟ: 8, ต้อนรับ: 3, ผัก: 2, ทะเล: 3, สไลซ์: 4, ของทอด: 3, ล้างจาน: 3, ซัพล้าง: 2, ดูแลบาร์: 2, ด้านหน้า: 2, จัดของ: 2 },
 };
 const ADDNEED = {
-  shabu: {
-    แคชเชียร์: 1,
-    ซูชิ: 2,
-    เสิร์ฟ: 5,
-    ต้อนรับ: 2,
-    ผัก: 2,
-    ทะเล: 2,
-    สไลซ์: 2,
-    ของทอด: 2,
-    ล้างจาน: 2,
-    ซัพล้าง: 1,
-    ดูแลบาร์: 1,
-    ด้านหน้า: 1,
-    จัดของ: 1,
-  },
-  bbq: {
-    แคชเชียร์: 1,
-    ซูชิ: 1,
-    เสิร์ฟ: 5,
-    ต้อนรับ: 2,
-    ผัก: 1,
-    ทะเล: 2,
-    สไลซ์: 3,
-    ของทอด: 2,
-    ล้างจาน: 2,
-    ซัพล้าง: 1,
-    ดูแลบาร์: 1,
-    ด้านหน้า: 1,
-    จัดของ: 1,
-  },
+  shabu: { แคชเชียร์: 1, ซูชิ: 2, เสิร์ฟ: 5, ต้อนรับ: 2, ผัก: 2, ทะเล: 2, สไลซ์: 2, ของทอด: 2, ล้างจาน: 2, ซัพล้าง: 1, ดูแลบาร์: 1, ด้านหน้า: 1, จัดของ: 1 },
+  bbq: { แคชเชียร์: 1, ซูชิ: 1, เสิร์ฟ: 5, ต้อนรับ: 2, ผัก: 1, ทะเล: 2, สไลซ์: 3, ของทอด: 2, ล้างจาน: 2, ซัพล้าง: 1, ดูแลบาร์: 1, ด้านหน้า: 1, จัดของ: 1 },
 };
 const EXTRANEED = { shabu: { ดูแลบาร์: 1 }, bbq: { ของทอด: 1 } };
 {
@@ -272,17 +216,8 @@ const EXTRANEED = { shabu: { ดูแลบาร์: 1 }, bbq: { ของท�
         const sk = { [p]: 3 + ((id * 7) % 3) };
         const sec = all[(id * 5 + j) % all.length];
         if (sec !== p) sk[sec] = 2 + ((id * 3) % 3);
-        const t =
-          id % 3 === 0 || (["ผัก", "ทะเล", "แคชเชียร์", "จัดของ"].includes(p) && id % 2 === 0) ? "reg" : "pt";
-        EMP.push({
-          id,
-          n: FN[k % 50] + " " + LN[(k * 7 + (k >= 50 ? 13 : 0)) % 50],
-          s,
-          p,
-          t,
-          sk,
-          ten: 1 + ((id * 11) % 30),
-        });
+        const t = id % 3 === 0 || (["ผัก", "ทะเล", "แคชเชียร์", "จัดของ"].includes(p) && id % 2 === 0) ? "reg" : "pt";
+        EMP.push({ id, n: FN[k % 50] + " " + LN[(k * 7 + (k >= 50 ? 13 : 0)) % 50], s, p, t, sk, ten: 1 + ((id * 11) % 30) });
         if (j < ADDNEED[s][p]) INIT[s][p].push(id);
       }
   }
@@ -296,26 +231,8 @@ STORES.forEach((s) => {
 });
 const shiftOf = (t) => (parseInt(t) < 15 ? "เช้า" : "เย็น");
 const EVENTS = [
-  {
-    id: 1,
-    s: "shabu",
-    emp: 2,
-    p: "เสิร์ฟ",
-    kind: "ลาป่วยกะทันหัน",
-    note: "แจ้ง 14:10 · มีใบรับรองแพทย์",
-    done: false,
-    sub: null,
-  },
-  {
-    id: 2,
-    s: "bbq",
-    emp: 16,
-    p: "เสิร์ฟ",
-    kind: "ขาดงานกะทันหัน",
-    note: "ติดต่อไม่ได้ตั้งแต่ 15:00",
-    done: false,
-    sub: null,
-  },
+  { id: 1, s: "shabu", emp: 2, p: "เสิร์ฟ", kind: "ลาป่วยกะทันหัน", note: "แจ้ง 14:10 · มีใบรับรองแพทย์", done: false, sub: null },
+  { id: 2, s: "bbq", emp: 16, p: "เสิร์ฟ", kind: "ขาดงานกะทันหัน", note: "ติดต่อไม่ได้ตั้งแต่ 15:00", done: false, sub: null },
 ];
 const LOG = []; // adjustment log
 const ATT = {
@@ -349,102 +266,55 @@ const HIST3 = [
   { d: "อา. 13 ธ.ค. 2569", sh: "เช้า", in: "10:15", out: "16:01", h: 5.8, st: "late", min: 15 },
 ];
 const LEAVES = [
-  {
-    id: 1,
-    emp: 2,
-    type: "ลาป่วย",
-    date: "ส. 19 ธ.ค. 2569",
-    time: "ทั้งกะ (16:00–22:00)",
-    reason: "ไข้หวัด มีใบรับรองแพทย์",
-    sub: null,
-    st: "ack",
-  },
-  {
-    id: 2,
-    emp: 7,
-    type: "ลากิจ",
-    date: "อ. 22 ธ.ค. 2569",
-    time: "16:00–19:00",
-    reason: "ไปทำบัตรประชาชน",
-    sub: 9,
-    st: "new",
-  },
-  {
-    id: 3,
-    emp: 17,
-    type: "ลาพักร้อน",
-    date: "ศ. 25 – ส. 26 ธ.ค. 2569",
-    time: "ทั้งกะ",
-    reason: "กลับบ้านต่างจังหวัด",
-    sub: null,
-    st: "new",
-  },
-  {
-    id: 4,
-    emp: 11,
-    type: "ลาป่วย",
-    date: "จ. 21 ธ.ค. 2569",
-    time: "ทั้งกะ",
-    reason: "นัดหมอฟัน",
-    sub: 5,
-    st: "new",
-  },
-  {
-    id: 5,
-    emp: 3,
-    type: "ลากิจ",
-    date: "พ. 10 ธ.ค. 2569",
-    time: "16:00–18:00",
-    reason: "ธุระที่มหาวิทยาลัย",
-    sub: 9,
-    st: "ack",
-  },
+  { id: 1, emp: 2, type: "ลาป่วย", date: "ส. 19 ธ.ค. 2569", time: "ทั้งกะ (16:00–22:00)", reason: "ไข้หวัด มีใบรับรองแพทย์", sub: null, st: "ack" },
+  { id: 2, emp: 7, type: "ลากิจ", date: "อ. 22 ธ.ค. 2569", time: "16:00–19:00", reason: "ไปทำบัตรประชาชน", sub: 9, st: "new" },
+  { id: 3, emp: 17, type: "ลาพักร้อน", date: "ศ. 25 – ส. 26 ธ.ค. 2569", time: "ทั้งกะ", reason: "กลับบ้านต่างจังหวัด", sub: null, st: "new" },
+  { id: 4, emp: 11, type: "ลาป่วย", date: "จ. 21 ธ.ค. 2569", time: "ทั้งกะ", reason: "นัดหมอฟัน", sub: 5, st: "new" },
+  { id: 5, emp: 3, type: "ลากิจ", date: "พ. 10 ธ.ค. 2569", time: "16:00–18:00", reason: "ธุระที่มหาวิทยาลัย", sub: 9, st: "ack" },
 ];
 // trends (last 7 days, % กำลังคน / % ตรงเวลา / % ลา / % ขาด)
 const DAYS = ["13", "14", "15", "16", "17", "18", "19"];
 const TR = {
-  shabu: {
-    man: [92, 95, 90, 96, 93, 94, 0],
-    on: [88, 91, 86, 93, 90, 92, 0],
-    lv: [4, 3, 6, 2, 5, 3, 0],
-    ab: [2, 1, 3, 0, 1, 2, 0],
-  },
-  bbq: {
-    man: [90, 88, 93, 91, 95, 92, 0],
-    on: [85, 87, 90, 88, 92, 89, 0],
-    lv: [5, 6, 3, 4, 2, 4, 0],
-    ab: [3, 4, 2, 2, 1, 2, 0],
-  },
+  shabu: { man: [92, 95, 90, 96, 93, 94, 0], on: [88, 91, 86, 93, 90, 92, 0], lv: [4, 3, 6, 2, 5, 3, 0], ab: [2, 1, 3, 0, 1, 2, 0] },
+  bbq: { man: [90, 88, 93, 91, 95, 92, 0], on: [85, 87, 90, 88, 92, 89, 0], lv: [5, 6, 3, 4, 2, 4, 0], ab: [3, 4, 2, 2, 1, 2, 0] },
 };
-const PERIOD = {
-  week: { shabu: [94, 90, 4, 96], bbq: [92, 88, 5, 93] },
-  month: { shabu: [93, 89, 5, 95], bbq: [91, 87, 6, 92] },
-};
+const PERIOD = { week: { shabu: [94, 90, 4, 96], bbq: [92, 88, 5, 93] }, month: { shabu: [93, 89, 5, 95], bbq: [91, 87, 6, 92] } };
 // pay
 const RATE = 38;
-const PH = {
-  2: 27.5,
-  3: 32,
-  7: 30,
-  8: 30,
-  9: 12,
-  11: 28,
-  12: 24,
-  13: 30,
-  14: 30,
-  16: 28,
-  17: 24,
-  19: 26,
-  20: 22,
-  22: 20,
+const PR = { 2: 40, 3: 38, 7: 38, 8: 38, 9: 38, 11: 42, 12: 38, 13: 38, 14: 40, 16: 38, 17: 40, 19: 40, 20: 38, 22: 38 };
+const prate = (id) => PR[id] ?? [38, 40, 38, 42, 38, 40, 45][id % 7];
+const AV = {
+  1: "จ อ",
+  2: "ศ ส อา",
+  3: "อ พ อา",
+  4: "พฤ ศ",
+  5: "จ ส",
+  6: "อา",
+  7: "จ พฤ",
+  8: "อ ศ ส",
+  9: "อ พ ส",
+  10: "จ ศ",
+  11: "พ พฤ",
+  12: "อ ส อา",
+  13: "อ พ",
+  14: "ศ ส",
+  15: "จ อ",
+  16: "พฤ",
+  17: "จ อ",
+  18: "ศ ส อา",
+  19: "จ อ ส",
+  20: "ศ ส",
+  21: "พ",
+  22: "อ ศ ส",
 };
+const wdays = (d) => (d.match(/(อา|พฤ|จ|อ|พ|ศ|ส)\./g) || []).map((x) => x.slice(0, -1));
+const avDays = (id) => (AV[id] ? AV[id].split(" ") : ["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา"].filter((w, j) => (id + j) % 3 !== 0));
+const avOn = (id, d) => wdays(d).every((w) => avDays(id).includes(w));
+const PH = { 2: 27.5, 3: 32, 7: 18.5, 8: 33, 9: 12, 11: 28, 12: 24, 13: 36, 14: 26.5, 16: 21, 17: 24, 19: 29.5, 20: 16, 22: 20 };
 const SAL = { 1: 12000, 4: 12500, 5: 11500, 6: 12800, 10: 11800, 15: 12500, 18: 11500, 21: 12000 };
 const RH = { 1: 196, 4: 188, 5: 180, 6: 192, 10: 176, 15: 200, 18: 184, 21: 182 };
 const LATE = { 3: 20, 9: 30, 16: 10, 17: 10, 4: 50, 18: 30 };
-const BRK = {
-  8: [{ item: "ถ้วยน้ำจิ้มเซรามิก 2 ใบ", amt: 50, date: "17 ธ.ค." }],
-  18: [{ item: "แก้วเบียร์ 3 ใบ", amt: 120, date: "2 ธ.ค." }],
-};
+const BRK = { 8: [{ item: "ถ้วยน้ำจิ้มเซรามิก 2 ใบ", amt: 50, date: "17 ธ.ค." }], 18: [{ item: "แก้วเบียร์ 3 ใบ", amt: 120, date: "2 ธ.ค." }] };
 const MISS = { 2: "ไม่มีเวลาออก ศ. 18 ธ.ค.", 9: "ไม่มีเวลาเข้า พฤ. 17 ธ.ค.", 10: "ไม่มีเวลาออก พ. 9 ธ.ค." };
 const PAYHIST = {
   pt: [
@@ -465,10 +335,7 @@ const PAYHIST = {
 const PAID = { pt: false, reg: false };
 const SCALE_HIST = () => {
   for (const T of ["pt", "reg"]) {
-    const cur = EMP.filter((e) => e.t === T).reduce(
-      (a, e) => a + (T === "pt" ? (PH[e.id] || 0) * 38 : SAL[e.id] || 0),
-      0,
-    );
+    const cur = EMP.filter((e) => e.t === T).reduce((a, e) => a + (T === "pt" ? (PH[e.id] || 0) * prate(e.id) : SAL[e.id] || 0), 0);
     const f = [0.93, 0.97, 0.99, 0.95, 0.98];
     PAYHIST[T] = PAYHIST[T].map((h, i) => [h[0], Math.round((cur * f[i]) / 10) * 10]);
   }
@@ -492,6 +359,18 @@ const RAISES = [
     st: "exec",
     crit: ["ทักษะ 4.8", "แต้มเข้างาน 97", "อายุงาน 26 เดือน"],
     by: "กมลชนก ใจดี",
+    at: "13:05",
+  },
+  {
+    id: 3,
+    emp: 4,
+    from: "12,500 ฿/เดือน",
+    to: "13,200 ฿/เดือน (+5.6%)",
+    why: "ผ่านเกณฑ์ครบ 3 ข้อ ทักษะ 4.5 แต้มเข้างาน 96",
+    st: "approved",
+    crit: ["ทักษะ 4.5", "แต้มเข้างาน 96", "อายุงาน 22 เดือน"],
+    by: "กมลชนก ใจดี",
+    at: "เมื่อวาน 18:40",
   },
 ];
 EMP.filter((e) => e.id > 22).forEach((e) => {
@@ -505,10 +384,7 @@ EMP.filter((e) => e.id > 22).forEach((e) => {
   if (ps) {
     const st = parseInt(SCH[ps.s][ps.p].time);
     if (st < 15)
-      ATT[e.id] =
-        e.id % 11 === 0
-          ? { in: "10:0" + ((e.id % 9) + 1), st: "late", min: (e.id % 9) + 1 }
-          : { in: "09:" + (40 + (e.id % 19)), st: "ok" };
+      ATT[e.id] = e.id % 11 === 0 ? { in: "10:0" + ((e.id % 9) + 1), st: "late", min: (e.id % 9) + 1 } : { in: "09:" + (40 + (e.id % 19)), st: "ok" };
     else if (ps.s === "shabu" && e.id % 2 === 0) ATT[e.id] = { in: "15:" + (30 + (e.id % 25)), st: "ok" };
     else ATT[e.id] = { st: "none" };
   }
@@ -519,32 +395,15 @@ function posOf0(id) {
 }
 // evaluation
 const SKN = {
-  shabu: [
-    "ความรู้เมนู & น้ำซุป 4 สูตร",
-    "ความเร็วในการบริการ / จัดจาน",
-    "ความสะอาด & สุขอนามัย",
-    "การดูแลลูกค้า",
-    "การทำงานเป็นทีม",
-  ],
-  bbq: [
-    "ความรู้ชนิดเนื้อ & การหมัก",
-    "การดูแลเตาถ่าน & ความปลอดภัย",
-    "ความเร็วในการบริการ / เตรียม",
-    "ความสะอาด & สุขอนามัย",
-    "การทำงานเป็นทีม",
-  ],
+  shabu: ["ความรู้เมนู & น้ำซุป 4 สูตร", "ความเร็วในการบริการ / จัดจาน", "ความสะอาด & สุขอนามัย", "การดูแลลูกค้า", "การทำงานเป็นทีม"],
+  bbq: ["ความรู้ชนิดเนื้อ & การหมัก", "การดูแลเตาถ่าน & ความปลอดภัย", "ความเร็วในการบริการ / เตรียม", "ความสะอาด & สุขอนามัย", "การทำงานเป็นทีม"],
 };
 const ATS = {}; // attendance stats per month
 const EV = {};
 SCALE_HIST();
 EMP.forEach((e) => {
   const r = (k) => (e.id * 7 + k * 3) % 3;
-  const base =
-    e.id === 1
-      ? [5, 4, 4, 5, 5]
-      : e.id === 13
-        ? [5, 4, 5, 4, 5]
-        : [3, 4, 3, 4, 4].map((v, k) => Math.min(5, v + ((e.id + k) % 2)));
+  const base = e.id === 1 ? [5, 4, 4, 5, 5] : e.id === 13 ? [5, 4, 5, 4, 5] : [3, 4, 3, 4, 4].map((v, k) => Math.min(5, v + ((e.id + k) % 2)));
   const mk = (st) => ({ prev: st === e.s ? base : null, cur: st === e.s ? base.slice() : [0, 0, 0, 0, 0] });
   EV[e.id] = {
     shabu: mk("shabu"),
@@ -553,24 +412,19 @@ EMP.forEach((e) => {
     fb: "",
     reason: {},
     warn: e.id === 12 ? 1 : 0,
-    hist: ["พ.ย. 2569", "ต.ค. 2569", "ก.ย. 2569"].map((m, i) => ({
-      m,
-      avg: Math.max(2.8, base.reduce((a, b) => a + b, 0) / 5 - 0.15 * (i + 1)).toFixed(1),
-    })),
+    hist: ["พ.ย. 2569", "ต.ค. 2569", "ก.ย. 2569"].map((m, i) => ({ m, avg: Math.max(2.8, base.reduce((a, b) => a + b, 0) / 5 - 0.15 * (i + 1)).toFixed(1) })),
   };
-  ATS[e.id] = {
-    on: 22 - r(1),
-    late: r(2),
-    sick: e.id === 2 ? 1 : r(3) > 1 ? 1 : 0,
-    abs: e.id === 16 ? 1 : 0,
-    help: [1, 3, 14].includes(e.id) ? 1 : 0,
-  };
+  ATS[e.id] = { on: 22 - r(1), late: r(2), sick: e.id === 2 ? 1 : r(3) > 1 ? 1 : 0, abs: e.id === 16 ? 1 : 0, help: [1, 3, 14].includes(e.id) ? 1 : 0 };
 });
 EV[1].bbq.cur = [4, 4, 3, 5, 5];
 EV[1].bbq.prev = null;
 EV[3].fb = "บริการลูกค้าดี ยิ้มแย้ม ควรฝึกเรื่องแคชเชียร์เพิ่ม";
 ATS[1] = { on: 24, late: 1, sick: 1, abs: 0, help: 1 };
 ATS[13] = { on: 25, late: 0, sick: 0, abs: 0, help: 0 };
+ATS[3].late = 3;
+ATS[12].late = 5;
+ATS[7].sick = 5;
+ATS[16].abs = 3;
 const PRIO = new Set([1, 2, 7, 13]);
 const MSGS = [
   {
@@ -591,16 +445,6 @@ const MSGS = [
     target: "pay",
     at: "11:20",
     st: "read",
-  },
-  {
-    id: 3,
-    text: "ขอบคุณที่จัดคนแทนเมื่อวานได้เร็วครับ",
-    row: "ทั่วไป",
-    act: "แจ้งทราบ",
-    s: "shabu",
-    target: "none",
-    at: "เมื่อวาน 21:10",
-    st: "done",
   },
 ];
 const msgGo = (m) =>
@@ -624,6 +468,185 @@ function openMsg(id) {
   const g = msgGo(m);
   render();
   if (g) eval(g);
+}
+let REM = [30, 15, 10];
+let REMON = { 30: true, 15: true, 10: true };
+const REMOPT = [60, 45, 30, 20, 15, 10, 5];
+function ruleSave() {
+  Object.assign(RULES, S.ruleDraft);
+  S.ruleDraft = null;
+  S.modal = null;
+  render();
+  M({ t: "ok", title: "บันทึกกฎของร้านแล้ว", desc: "ระบบคำนวณสถานะความเสี่ยงของพนักงานใหม่ตามกฎนี้" });
+}
+function remSave() {
+  const d = [...new Set(S.remDraft.map(Number))].sort((a, b) => b - a);
+  if (d.length < S.remDraft.length) return toast("เวลาเตือนซ้ำกัน กรุณาเลือกใหม่");
+  REM = d;
+  REMON = {};
+  d.forEach((m) => (REMON[m] = true));
+  S.remDraft = null;
+  S.modal = null;
+  render();
+  M({ t: "ok", title: "บันทึกการตั้งเวลาเตือนแล้ว", desc: "พนักงานทุกคนจะได้รับแจ้งเตือน " + d.length + " ครั้ง ก่อนเข้ากะ " + d.join(" / ") + " นาที" });
+}
+const remTxt = () => REM.join(" / ") + " นาที";
+const NOWM = 15 * 60 + 51;
+const toM = (t) => {
+  const [h, m] = t.split(":").map(Number);
+  return h * 60 + m;
+};
+const fromM = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+function myRem() {
+  const st = toM(myShift.time.slice(0, 5));
+  const inn = ["ok", "late"].includes((ATT[ME] || {}).st);
+  return REM.filter((m) => REMON[m]).map((m) => ({ m, at: fromM(st - m), sent: NOWM >= st - m, skip: inn }));
+}
+function empNoti() {
+  const r = myRem()
+    .filter((x) => x.sent && !x.skip)
+    .reverse()
+    .map((x) => ({
+      t: `อีก ${x.m} นาทีถึงเวลาเข้ากะ`,
+      d: `กะเย็น ${myShift.time} · ${ST[myShift.s].name} · ${myShift.p} · อย่าลืมบันทึกเข้างาน`,
+      time: "วันนี้ " + x.at,
+      rem: 1,
+    }));
+  const rk = ruleRisk(ME).map((x) => ({
+    t: x.lv === "fire" ? "⚠ เสี่ยงโดนเลิกจ้าง" : x.lv === "ded" ? "⚠ เสี่ยงโดนหักเงิน" : "ใกล้เกินกฎของร้าน",
+    d: x.msg,
+    time: "เดือนนี้",
+    risk: x.lv,
+  }));
+  return [...rk, ...r, ...NOTI];
+}
+function mgrUrgent() {
+  const L = [];
+  EVENTS.filter((e) => !e.done).forEach((e) => {
+    const ab = e.kind.includes("ขาด");
+    L.push({
+      k: ab ? "ขาด" : "ลา",
+      c: ab ? "warn" : "or",
+      t: `${E(e.emp).n} ${e.kind}`,
+      d: `${ST[e.s].name} · ${e.p} · ${e.note}`,
+      act: "หาคนแทน",
+      go: `go('sched',{schedStore:'${e.s}',schedTab:'adjust'})`,
+    });
+  });
+  LEAVES.filter((l) => l.st === "new").forEach((l) => {
+    const e = E(l.emp);
+    L.push({
+      k: "ลา",
+      c: "or",
+      t: `${e.n} แจ้งลา ${l.date}`,
+      d: `${ST[e.s].name} · ${e.p} · ${l.time}${l.sub ? "" : " · ยังไม่มีคนแทน"}`,
+      act: "ดูการแจ้งลา",
+      go: `go('leave')`,
+    });
+  });
+  STORES.forEach((s) => {
+    const sh = Object.keys(SCH[s]).filter((p) => eff(s, p).length < SCH[s][p].need);
+    if (sh.length)
+      L.push({
+        k: "ตำแหน่งว่าง",
+        c: "or",
+        t: `${ST[s].name} ตำแหน่งว่าง ${sh.length} ตำแหน่ง`,
+        d: sh.map((p) => `${p} ขาด ${SCH[s][p].need - eff(s, p).length}`).join(" · "),
+        act: "จัดคนเพิ่ม",
+        go: `go('sched',{schedStore:'${s}',schedTab:'alloc'})`,
+      });
+  });
+  return L;
+}
+const RULES = {
+  late: { l: "มาสาย", u: "ครั้ง", lim: 3, fire: 6, pen: "หักครั้งละ 50 ฿" },
+  abs: { l: "ขาดงาน", u: "ครั้ง", lim: 0, fire: 3, pen: "หักค่าแรงวันนั้น + ใบเตือน" },
+  leave: { l: "ลา (ป่วย / กิจ)", u: "วัน", lim: 4, fire: 8, pen: "หักค่าแรงวันที่ลาเกิน" },
+};
+const RLV = { ok: 0, warn: 1, ded: 2, fire: 3 };
+const RLB = { warn: ["mu", "ใกล้เกินกำหนด"], ded: ["or", "เสี่ยงโดนหักเงิน"], fire: ["fire", "เสี่ยงโดนเลิกจ้าง"] };
+const rcnt = (id, k) => {
+  const a = ATS[id] || {};
+  return k === "late" ? a.late || 0 : k === "abs" ? a.abs || 0 : (a.sick || 0) + (a.biz || 0);
+};
+function ruleRisk(id) {
+  return Object.entries(RULES)
+    .map(([k, r]) => {
+      const c = rcnt(id, k);
+      let lv = "ok",
+        msg = "";
+      if (c >= r.fire) {
+        lv = "fire";
+        msg = `${r.l} ${c} ${r.u} ครบเกณฑ์พิจารณาเลิกจ้าง (${r.fire} ${r.u}/เดือน)`;
+      } else if (c > r.lim) {
+        lv = "ded";
+        msg = `${r.l} ${c} ${r.u} เกินกำหนด ${c - r.lim} ${r.u} · ${r.pen}${r.fire - c === 1 ? ` · อีก 1 ${r.u}เสี่ยงโดนเลิกจ้าง` : ""}`;
+      } else if (r.lim > 0 && c === r.lim) {
+        lv = "warn";
+        msg = `${r.l}ครบ ${c}/${r.lim} ${r.u}แล้ว · ครั้งต่อไป${r.pen}`;
+      }
+      return { k, c, lv, msg, r };
+    })
+    .filter((x) => x.lv !== "ok");
+}
+const riskOf = (id) => ruleRisk(id).reduce((m, x) => (RLV[x.lv] > RLV[m] ? x.lv : m), "ok");
+const riskBd = (id) => {
+  const l = riskOf(id);
+  return l === "ok" ? "" : `<button class="rbtn" onclick="event.stopPropagation();M({t:'rulecase',id:${id}})">${bd(...RLB[l])}</button>`;
+};
+const riskList = (lvls = ["ded", "fire"]) => EMP.filter((e) => lvls.includes(riskOf(e.id))).sort((a, b) => RLV[riskOf(b.id)] - RLV[riskOf(a.id)]);
+function mgrRules() {
+  return riskList().map((e) => {
+    const l = riskOf(e.id);
+    return {
+      k: RLB[l][1],
+      c: l === "fire" ? "fire" : "or",
+      t: `${e.n} เกินกฎของร้าน`,
+      d: ruleRisk(e.id)
+        .filter((x) => x.lv !== "warn")
+        .map((x) => x.msg)
+        .join(" · "),
+      act: "ดูรายละเอียด",
+      go: `M({t:'rulecase',id:${e.id}})`,
+      keep: 1,
+    };
+  });
+}
+function mgrAppr() {
+  return [
+    ...RAISES.filter((r) => r.st === "mgr").map((r) => ({
+      k: "รอพิจารณา",
+      c: "info",
+      t: `คำขอขึ้นค่าแรง ${E(r.emp).n} รอคุณพิจารณา`,
+      d: `${r.from} → ${r.to} · ผ่านเกณฑ์ 3/3 จากหน้าประเมิน`,
+      act: "พิจารณา",
+      go: `go('pay',{payType:'${E(r.emp).t}'})`,
+    })),
+    ...RAISES.filter((r) => ["approved", "rejected"].includes(r.st)).map((r) => ({
+      k: r.st === "approved" ? "อนุมัติแล้ว" : "ไม่อนุมัติ",
+      c: r.st === "approved" ? "ok" : "warn",
+      t: `ผู้บริหาร${r.st === "approved" ? "อนุมัติ" : "ไม่อนุมัติ"}ขึ้นค่าแรง ${E(r.emp).n}`,
+      d: `${r.from} → ${r.to}${r.st === "approved" ? " · มีผลรอบจ่ายถัดไป" : ""}`,
+      time: r.at || "เมื่อสักครู่",
+      act: "ดูค่าแรง",
+      go: `go('pay',{payType:'${E(r.emp).t}'})`,
+    })),
+  ];
+}
+function execNoti() {
+  return RAISES.filter((r) => r.st === "exec").map((r) => ({
+    k: "รออนุมัติ",
+    c: "or",
+    t: `ผู้จัดการยื่นขออนุมัติขึ้นค่าแรง ${E(r.emp).n}`,
+    d: `${r.from} → ${r.to} · ${r.why}`,
+    time: r.at || "เมื่อสักครู่",
+    act: "ไปอนุมัติ",
+    go: `go('pay')`,
+  }));
+}
+const mgrBell = () => mgrUrgent().length + riskList().length + RAISES.filter((r) => r.st === "mgr").length + MSGS.filter((m) => m.st === "unread").length;
+function nItem(n) {
+  return `<div class="nitem"><div class="row jb ac g8"><div class="row ac g8">${bd(n.c, n.k)}${n.time ? `<span class="s12 muted">${n.time}</span>` : ""}</div>${n.go ? `<button class="btn bs sm" onclick="${n.keep ? "" : "CM();"}${n.go.replace(/"/g, "&quot;")}">${n.act} ${ic("arrow", 14)}</button>` : ""}</div><b class="s14">${esc(n.t)}</b><div class="s13 muted">${esc(n.d)}</div></div>`;
 }
 const NOTI = [
   { t: "ตารางงานสัปดาห์หน้าออกแล้ว", d: "มีกะช่วยร้านปิ้งย่าง ศ. 25 ธ.ค.", time: "10 นาทีที่แล้ว" },

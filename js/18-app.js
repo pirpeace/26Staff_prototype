@@ -11,12 +11,7 @@ function render() {
   const app = document.getElementById("app");
   if (!S.role) app.innerHTML = landing();
   else if (S.page === "login") app.innerHTML = login();
-  else
-    app.innerHTML =
-      nav() +
-      "<main>" +
-      (PAGES[S.role][S.page] || PAGES[S.role][S.role === "emp" ? "home" : "ov"])() +
-      "</main>";
+  else app.innerHTML = nav() + "<main>" + (PAGES[S.role][S.page] || PAGES[S.role][S.role === "emp" ? "home" : "ov"])() + "</main>";
   if (fid) {
     const el = document.getElementById(fid);
     if (el && el.tagName === "INPUT" && el.type !== "date" && el.type !== "time") {
